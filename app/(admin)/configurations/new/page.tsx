@@ -148,7 +148,7 @@ function Step1({ state, onChange }: { state: WizardState; onChange: (k: keyof Wi
   const games = MOCK_GAMES.slice(0, 40);
   const [search, setSearch] = useState('');
   const filtered = games.filter((g) =>
-    !search || g.title.toLowerCase().includes(search.toLowerCase())
+    !search || g.metadata.title.toLowerCase().includes(search.toLowerCase())
   );
   const selectedGame = games.find((g) => g.id === state.gameId);
 
@@ -201,7 +201,7 @@ function Step1({ state, onChange }: { state: WizardState; onChange: (k: keyof Wi
                   style={{ backgroundImage: `url(https://picsum.photos/seed/${game.id}/80/80)` }}
                 />
                 <div className="flex-1 min-w-0">
-                  <p className={cn('font-medium truncate', state.gameId === game.id ? 'text-[rgb(var(--accent))]' : 'text-[rgb(var(--text-primary))]')}>{game.title}</p>
+                  <p className={cn('font-medium truncate', state.gameId === game.id ? 'text-[rgb(var(--accent))]' : 'text-[rgb(var(--text-primary))]')}>{game.metadata.title}</p>
                   <p className="text-xs text-[rgb(var(--text-muted))] truncate">{game.provider} · {game.category}</p>
                 </div>
                 {state.gameId === game.id && <Check className="w-4 h-4 text-[rgb(var(--accent))] shrink-0" />}
@@ -210,7 +210,7 @@ function Step1({ state, onChange }: { state: WizardState; onChange: (k: keyof Wi
           </div>
         </div>
         {selectedGame && (
-          <p className="mt-1.5 text-xs text-[rgb(var(--accent))]">Selected: {selectedGame.title}</p>
+          <p className="mt-1.5 text-xs text-[rgb(var(--accent))]">Selected: {selectedGame.metadata.title}</p>
         )}
       </div>
 
@@ -404,7 +404,7 @@ function Step4({ state }: { state: WizardState }) {
       <div className="bg-[rgb(var(--surface-elevated))] rounded-xl p-4">
         <p className="text-xs font-semibold text-[rgb(var(--text-secondary))] uppercase tracking-wide mb-3">Configuration</p>
         <Row label="Name" value={state.configName} />
-        <Row label="Game" value={game?.title || 'Not selected'} />
+        <Row label="Game" value={game?.metadata.title || 'Not selected'} />
         <Row label="Default" value={state.isDefault ? 'Yes' : 'No'} />
         {state.description && <Row label="Description" value={state.description} />}
       </div>
