@@ -1,5 +1,5 @@
-import { GlobalViewDashboard } from '@/components/dashboard/GlobalViewDashboard';
+import { OperatorDashboard } from '@/components/dashboard/OperatorDashboard';
 
 export default function DashboardPage() {
-  return <GlobalViewDashboard />;
+  return <OperatorDashboard />;
 }
